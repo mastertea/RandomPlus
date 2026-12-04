@@ -5,6 +5,7 @@
 	<author>mastertea</author>
 	<url>https://github.com/mastertea/RandomPlus</url>
 	<supportedVersions>
+		<li>1.7</li>
 		<li>1.6</li>
 		<li>1.5</li>
 		<li>1.4</li>
@@ -14,7 +15,7 @@
 	<description>
 Allow users to set minimum specifications for pawn generation when using the randomize button. It will keep rerolling until the minimum specification is met or it passes the max reroll limit.
 
-Updated for RimWorld 1.6 with improved compatibility and performance.
+Updated for RimWorld 1.7
 	</description>
 	<modDependencies>
 		<li>
