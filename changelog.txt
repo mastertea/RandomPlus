@@ -57,3 +57,6 @@ Updated UI
 2026/12/25 -
 -Vanilla Skills Expanded compatibility: when VSE is active, per-skill passion filters support all VSE passions (VSE icons, full ladder cycling, learn-rate comparison) and passion totals skip bad passions like Apathy. Without VSE, behavior is unchanged.
 
+2026/12/27 -
+-Silenced the "Accessing TicksAbs but gameStartAbsTick is not set yet" error from heavy rerolling: tale recording (e.g. the divorce a generated pawn's ideo can force) is now skipped until the game has actually started.
+
