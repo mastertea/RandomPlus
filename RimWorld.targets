@@ -31,8 +31,10 @@
     <RimWorldDir Condition="'$(OS)' == 'Windows_NT' And '$(RimWorldDir)' == '' And Exists('$(ProgramFiles)\GOG Galaxy\Games\RimWorld')">$(ProgramFiles)\GOG Galaxy\Games\RimWorld</RimWorldDir>
     <RimWorldDir Condition="'$(OS)' == 'Windows_NT' And '$(RimWorldDir)' == '' And Exists('$(ProgramW6432)\GOG Galaxy\Games\RimWorld')">$(ProgramW6432)\GOG Galaxy\Games\RimWorld</RimWorldDir>
     
-    <!-- Set Managed directory -->
-    <RimWorldManaged Condition="'$(RimWorldDir)' != ''">$(RimWorldDir)/RimWorldWin64_Data/Managed</RimWorldManaged>
+    <!-- Set the assembly directory: 1.7+ keeps the game DLLs at the install root,
+         older versions in RimWorldWin64_Data\Managed -->
+    <RimWorldManaged Condition="'$(RimWorldDir)' != '' And Exists('$(RimWorldDir)/Assembly-CSharp.dll')">$(RimWorldDir)</RimWorldManaged>
+    <RimWorldManaged Condition="'$(RimWorldDir)' != '' And '$(RimWorldManaged)' == ''">$(RimWorldDir)/RimWorldWin64_Data/Managed</RimWorldManaged>
     
     <!-- Warning if RimWorld not found -->
     <RimWorldNotFound Condition="'$(RimWorldDir)' == '' Or !Exists('$(RimWorldManaged)/Assembly-CSharp.dll')">true</RimWorldNotFound>

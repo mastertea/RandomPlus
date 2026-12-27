@@ -57,6 +57,24 @@ namespace RandomPlus
         }
     }
 
+    // Vanilla records a divorce tale when a generated pawn's assigned ideo forbids
+    // their spouse (SetIdeo -> RemoveSpousesAsForbiddenByIdeo -> DoDivorce), and
+    // TaleFactory reads TickManager.TicksAbs while gameStartAbsTick is still unset,
+    // logging "Accessing TicksAbs but gameStartAbsTick is not set yet". Vanilla's
+    // single randomize roll rarely hits it, but RandomPlus rerolls up to RerollLimit
+    // times per click, so the dice land on this edge case constantly. Every vanilla
+    // RecordTale call site runs during play except DoDivorce, and any pre-game tale
+    // would be stamped at tick 0 anyway, so suppressing them loses nothing.
+    [HarmonyPatch(typeof(TaleRecorder), nameof(TaleRecorder.RecordTale))]
+    class Patch_SuppressPreGameTales
+    {
+        [HarmonyPrefix]
+        static bool Prefix()
+        {
+            return Current.ProgramState == ProgramState.Playing;
+        }
+    }
+
     [HarmonyPatch(typeof(CharacterCardUtility), "DrawCharacterCard")]
     class Patch_RandomEditButton
     {

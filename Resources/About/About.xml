@@ -27,5 +27,6 @@ Updated for RimWorld 1.7
 	</modDependencies>
 	<loadAfter>
 		<li>brrainz.harmony</li>
+		<li>vanillaexpanded.skills</li>
 	</loadAfter>
 </ModMetaData>
