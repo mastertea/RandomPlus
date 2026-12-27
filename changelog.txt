@@ -54,3 +54,6 @@ Updated UI
 2021/7/29 -
 -Manually invoke garbage collection after rerolling (may help with memory problems)
 
+2026/12/25 -
+-Vanilla Skills Expanded compatibility: when VSE is active, per-skill passion filters support all VSE passions (VSE icons, full ladder cycling, learn-rate comparison) and passion totals skip bad passions like Apathy. Without VSE, behavior is unchanged.
+

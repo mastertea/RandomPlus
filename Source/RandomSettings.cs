@@ -272,8 +272,21 @@ namespace RandomPlus
                     var skillRecord = skillList.FirstOrDefault(i => i.def == skillFilter.SkillDef);
                     if (skillRecord != null)
                     {
-                        if (skillRecord.passion < skillFilter.Passion ||
-                            skillRecord.Level < skillFilter.MinValue)
+                        if (skillRecord.Level < skillFilter.MinValue)
+                        {
+                            return false;
+                        }
+
+                        if (VseCompat.Active)
+                        {
+                            // Vanilla Skills Expanded active: compare by learn rate so exotic
+                            // passions rank correctly (Apathy must not pass "at least interested").
+                            if (!VseCompat.PawnPassionSatisfies(skillRecord.passion, skillFilter.Passion))
+                            {
+                                return false;
+                            }
+                        }
+                        else if (skillRecord.passion < skillFilter.Passion)
                         {
                             return false;
                         }
@@ -289,7 +302,17 @@ namespace RandomPlus
             if (pawnFilter.passionRange.min > PawnFilter.PassionMinDefault ||
                 pawnFilter.passionRange.max < PawnFilter.PassionMaxDefault)
             {
-                int totalPassions = skillList.Where(skill => skill.passion > 0).Count();
+                int totalPassions;
+                if (VseCompat.Active)
+                {
+                    // Vanilla Skills Expanded active: exclude bad passions (e.g. Apathy)
+                    // from the passion aggregate.
+                    totalPassions = VseCompat.PassionateSkills(skillList).Count();
+                }
+                else
+                {
+                    totalPassions = skillList.Where(skill => skill.passion > 0).Count();
+                }
                 if (totalPassions < pawnFilter.passionRange.min ||
                     totalPassions > pawnFilter.passionRange.max)
                 {
@@ -317,8 +340,15 @@ namespace RandomPlus
                     }
                     if (PawnFilter.countOnlyPassion)
                     {
-                        if (skill.passion > 0)
+                        if (VseCompat.Active)
+                        {
+                            if (VseCompat.CountsAsPassionate(skill.passion))
+                                skillTotalCounter += skill.Level;
+                        }
+                        else if (skill.passion > 0)
+                        {
                             skillTotalCounter += skill.Level;
+                        }
                     }
                     else
                     {

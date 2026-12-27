@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>RandomPlus</AssemblyName>
     <RootNamespace>RandomPlus</RootNamespace>
     <OutputPath>Resources\1.7\Assemblies\</OutputPath>
@@ -14,27 +14,36 @@
   </PropertyGroup>
 
 
-  <ItemGroup>
-    <!-- Local Harmony reference for compilation -->
-    <Reference Include="0Harmony">
-      <HintPath>Libraries\0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
+  <!-- RimWorld path detection (respects the RIMWORLD_DIR override) -->
+  <Import Project="RimWorld.targets" />
 
-    <!-- RimWorld Assembly References -->
+  <ItemGroup>
+    <!-- RimWorld Assembly References: 1.7 keeps the game DLLs at the install root,
+         which RimWorld.targets resolves into RimWorldManaged -->
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityStubs">
-      <HintPath>..\..\UnityStubs.dll</HintPath>
+      <HintPath>$(RimWorldManaged)\UnityStubs.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Waylith">
-      <HintPath>..\..\Waylith.dll</HintPath>
+      <HintPath>$(RimWorldManaged)\Waylith.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    
+
+    <!-- Vanilla Skills Expanded: compile-time only reference. All VSE types are
+         confined to Source/VseCompat.cs and guarded at runtime via VseCompat.Active -->
+    <Reference Include="VSE">
+      <HintPath>Libraries\VSE.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Harmony 3: the game supplies Harmony at runtime (1.7 requires Harmony 3.0) -->
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.4" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <!-- Disable warnings about missing XML documentation -->

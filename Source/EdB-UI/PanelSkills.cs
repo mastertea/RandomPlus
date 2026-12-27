@@ -147,7 +147,13 @@ namespace RandomPlus
                     
                     //Passion passion = customPawn.currentPassions[skill.def];
                     Texture2D image;
-                    if (skillFilter.Passion == Passion.Minor)
+                    if (VseCompat.Active)
+                    {
+                        // Vanilla Skills Expanded active: draw the passion def's own icon so
+                        // exotic passions render correctly.
+                        image = VseCompat.GetPassionIcon(skillFilter.Passion);
+                    }
+                    else if (skillFilter.Passion == Passion.Minor)
                     {
                         image = Textures.TexturePassionMinor;
                     }
@@ -166,11 +172,17 @@ namespace RandomPlus
                         SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
                         if (Event.current.button != 1)
                         {
-                            IncreasePassion(skillFilter);
+                            if (VseCompat.Active)
+                                skillFilter.Passion = VseCompat.NextPassion(skillFilter.Passion);
+                            else
+                                IncreasePassion(skillFilter);
                         }
                         else
                         {
-                            DecreasePassion(skillFilter);
+                            if (VseCompat.Active)
+                                skillFilter.Passion = VseCompat.PreviousPassion(skillFilter.Passion);
+                            else
+                                DecreasePassion(skillFilter);
                         }
                     }
                     
